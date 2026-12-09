@@ -1,0 +1,19 @@
+# Integración con los artefactos del equipo
+
+El contrato siguiente pertenece al adaptador. El equipo conserva su formato nativo, etiquetas y nombres de dificultad. Falta la propuesta para confirmar si admite esta proyección a un CSP finito. Si existen objetivos de optimización o requisitos de certificación adicionales, hay que adaptar la evaluación antes de recoger datos.
+
+El módulo importable indicado por CAPSTONE_ADAPTER puede exponer directamente las tres funciones siguientes. Con el módulo incluido partner_adapter, crear data/bridge.json apuntando a funciones compatibles de envoltura. Por ejemplo, para funciones disponibles en un módulo equipo, el contenido sería:
+
+```json
+{"instances":"equipo:instances","solve":"equipo:solve","validate":"equipo:validate"}
+```
+
+1. `instances(split)` itera las instancias reales de `dev` o `benchmark`. Cada elemento contiene `id` (texto estable), `difficulty` (etiqueta original), `expected` (SAT/UNSAT independiente), `native` (objeto nativo público sin solución) y `public`. Este último objeto contiene exactamente `description` (semántica completa, incluidas restricciones implícitas), `domains` (diccionario variable → lista de valores JSON) y `constraints` (restricciones originales serializables). La ausencia de ground truth en estos tres campos debe revisarse al conectar las fuentes. Se comprueban duplicados exactos por ID y por dominios/restricciones; revisar manualmente isomorfismos y procedencia. Mantener las fuentes inmutables entre métodos.
+2. `solve(native, order, seed, timeout)` devuelve una pareja `(solucion, contadores)`. La solución contiene `status` y `assignment`; UNSAT lleva un objeto vacío. Interrupción o búsqueda inconclusa debe lanzar TimeoutError o una excepción, nunca producir UNSAT. Los contadores reconocidos son nodes_explored y backtracks. Ausencia significa desconocido. El orden es una tupla de variables distintas. Aplicarla como prioridad en la selección de la próxima variable libre. Una tupla vacía delega todas las decisiones al orden clásico habitual. Preservar el desempate original para las restantes, todos los dominios y todas las ramas. Si el solver todavía carece de un punto de extensión para el orden, la integración funcional queda pendiente. Ignorar la tupla invalidaría la ablación. Si usa subprocesos, el adaptador debe detenerlos al agotar el plazo.
+3. `validate(native, assignment)` llama al validador independiente y devuelve un bool estricto. Evitar modificar native, reutilizado entre semillas. La evaluación de UNSAT depende de la etiqueta de referencia.
+
+Para incorporar resultados clásicos, exportar una copia al esquema FIELDS de code/bench.py. Usar method=classic, experiment_id=final, IDs idénticos y seed=NA para una sola observación determinista. correct, timed_out y los demás indicadores aplicables son 0/1; status=ok indica resolución correcta. Usar NA en campos ausentes. El analizador acepta esta copia con --classic. El equipo debe conservar el CSV original.
+
+La guía de Duel 2 específica sigue pendiente. El CSV provisional de eventos identifica método, instancia, origen, etapa, detectabilidad, recuperación y evidencia. Antes de la entrega, cotejar columnas y nombres con el formato efectivo de Duel 2.
+
+La plantilla está en bridge.example.json. constraints es una lista JSON. El campo opcional witness se sitúa al nivel de expected y se comprueba mediante el validador si existe. Las etiquetas UNSAT requieren procedencia externa. El diagnóstico no certifica la equivalencia semántica de dos representaciones ni demuestra completitud. Para el diagnóstico, solve devuelve además una lista branch_trace en el diccionario de contadores, instrumentada en la decisión de búsqueda. Consultar INTEGRATION_HANDOFF.md. Para una ablación neutral confirmada determinista, --deterministic-ablation registra una sola fila por instancia con seed=NA y utiliza internamente la semilla fija 42.

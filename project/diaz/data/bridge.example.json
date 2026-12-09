@@ -1,0 +1,5 @@
+{
+  "instances": "equipo:instances",
+  "solve": "equipo:solve",
+  "validate": "equipo:validate"
+}

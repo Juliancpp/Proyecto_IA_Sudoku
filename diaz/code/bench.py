@@ -69,6 +69,15 @@ def evaluate(item, method, req, row, adapter, args):
                     if not hints:
                         raise Fault("INVALID_LLM_PROPOSAL", "sin sugerencias válidas")
                 else:
+                    if public["description"].startswith("Sudoku 9x9") and set(obj) == {"rows"}:
+                        rows = obj["rows"]
+                        if not isinstance(rows,list) or len(rows)!=9 or any(
+                            not isinstance(r,str) or len(r)!=9 or any(c not in "123456789" for c in r) for r in rows):
+                            raise Fault("INVALID_FORMAT","se requieren nueve filas de nueve dígitos")
+                        grid = public["constraints"][0]["grid"]
+                        if any(v and v != int(rows[r][c]) for r,line in enumerate(grid) for c,v in enumerate(line)):
+                            raise Fault("CONSTRAINT_VIOLATION","pista modificada")
+                        obj = dict(status="SAT", assignment={k:int(rows[int(k[1])-1][int(k[3])-1]) for k in public["domains"]})
                     if set(obj) == {"status","assignment"} and isinstance(obj["assignment"], dict):
                         row["valid_format"] = int(obj["status"] == "SAT" or
                                                   (obj["status"] == "UNSAT" and not obj["assignment"]))
@@ -134,7 +143,7 @@ def arguments():
     p.add_argument("--prompt", choices=VARIANTS, default="baseline")
     p.add_argument("--backend", choices=["ollama","manual"], default="ollama")
     p.add_argument("--model", default=os.getenv("MODEL","qwen2.5:3b"))
-    p.add_argument("--model-version", default=os.getenv("MODEL_VERSION"))
+    p.add_argument("--model-version", default=os.getenv("MODEL_VERSION") or None)
     p.add_argument("--revision", default=os.getenv("STUDY_REVISION","1"))
     p.add_argument("--experiment-id", default="final")
     p.add_argument("--seeds", nargs="+", type=int, default=[42,123,2026])
@@ -170,6 +179,21 @@ def run(args):
     if args.method != "dev" and not partial:
         if len(items) < 100 or len({i["difficulty"] for i in items}) < 4 or (not deterministic and len(seeds) < 3):
             raise ValueError("benchmark completo requiere 100 instancias, 4 niveles y 3 semillas")
+    if args.method != "dev":
+        from itertools import zip_longest
+        levels = sorted({i["difficulty"] for i in items})
+        # Alternate standard and Jigsaw within each difficulty for balanced partial runs.
+        def stratum(level):
+            group = [i for i in items if i["difficulty"] == level]
+            if not all(i["public"]["description"].startswith("Sudoku 9x9 ") for i in group):
+                return group
+            variants = ("standard", "jigsaw")
+            buckets = [[i for i in group if i["public"]["description"].lower().endswith(v)] for v in variants]
+            if sum(map(len,buckets)) != len(group):
+                return group
+            return [i for pair in zip_longest(*buckets) for i in pair if i is not None]
+        items = [i for group in zip_longest(*(stratum(level) for level in levels))
+                 for i in group if i is not None]
     items = [i for i in items if (not args.instance or i["id"] == args.instance)
              and (not args.difficulty or i["difficulty"] in args.difficulty)][:args.limit]
     if not items:
@@ -215,7 +239,7 @@ def run(args):
                     fresh += 1
                     seconds = time.monotonic()-started
                     print(f"{name} {done}/{total} {seconds:.1f}s ETA {seconds/fresh*(total-done):.1f}s",file=sys.stderr,flush=True)
-                    if fresh == 1 or fresh % 10 == 0:
+                    if method != "ablation" or fresh == 1 or fresh % 10 == 0:
                         export(db,args.results,name)
         export(db,args.results,name)
     if args.method == "dev":

@@ -1,0 +1,5 @@
+{
+  "instances": "sudoku_bridge:instances",
+  "solve": "sudoku_bridge:solve",
+  "validate": "sudoku_bridge:validate"
+}

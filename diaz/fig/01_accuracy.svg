@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="644" viewBox="0 0 920 644">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#192d40">
+<text x="16" y="32" font-size="22">Acierto por dificultad</text>
+<text x="16" y="59" font-size="14">Media por instancia · proporción de respuestas correctas · línea = IC 95 % si n &gt; 1 · n = tableros</text>
+<text x="16" y="94">easy · Clásico</text>
+<rect x="208" y="82" width="465.00" height="15" fill="#294561"/>
+<text x="685.0" y="94">1  (n=25)</text>
+<path d="M 673.0 99 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="128">easy · LLM directo</text>
+<rect x="208" y="116" width="0.00" height="15" fill="#b45309"/>
+<text x="220.0" y="128">0  (n=2)</text>
+<path d="M 208.0 133 v 6 m 0 -3 H 208.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="162">easy · Híbrido</text>
+<rect x="208" y="150" width="465.00" height="15" fill="#087869"/>
+<text x="685.0" y="162">1  (n=2)</text>
+<path d="M 673.0 167 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="196">easy · Ablación</text>
+<rect x="208" y="184" width="465.00" height="15" fill="#756398"/>
+<text x="685.0" y="196">1  (n=25)</text>
+<path d="M 673.0 201 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="230">medium · Clásico</text>
+<rect x="208" y="218" width="465.00" height="15" fill="#294561"/>
+<text x="685.0" y="230">1  (n=25)</text>
+<path d="M 673.0 235 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="264">medium · LLM directo</text>
+<rect x="208" y="252" width="0.00" height="15" fill="#b45309"/>
+<text x="220.0" y="264">0  (n=2)</text>
+<path d="M 208.0 269 v 6 m 0 -3 H 208.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="298">medium · Híbrido</text>
+<rect x="208" y="286" width="465.00" height="15" fill="#087869"/>
+<text x="685.0" y="298">1  (n=2)</text>
+<path d="M 673.0 303 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="332">medium · Ablación</text>
+<rect x="208" y="320" width="465.00" height="15" fill="#756398"/>
+<text x="685.0" y="332">1  (n=25)</text>
+<path d="M 673.0 337 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="366">hard · Clásico</text>
+<rect x="208" y="354" width="465.00" height="15" fill="#294561"/>
+<text x="685.0" y="366">1  (n=25)</text>
+<path d="M 673.0 371 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="400">hard · LLM directo</text>
+<rect x="208" y="388" width="0.00" height="15" fill="#b45309"/>
+<text x="220.0" y="400">0  (n=2)</text>
+<path d="M 208.0 405 v 6 m 0 -3 H 208.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="434">hard · Híbrido</text>
+<rect x="208" y="422" width="465.00" height="15" fill="#087869"/>
+<text x="685.0" y="434">1  (n=2)</text>
+<path d="M 673.0 439 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="468">hard · Ablación</text>
+<rect x="208" y="456" width="465.00" height="15" fill="#756398"/>
+<text x="685.0" y="468">1  (n=25)</text>
+<path d="M 673.0 473 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="502">expert · Clásico</text>
+<rect x="208" y="490" width="465.00" height="15" fill="#294561"/>
+<text x="685.0" y="502">1  (n=25)</text>
+<path d="M 673.0 507 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="536">expert · LLM directo</text>
+<rect x="208" y="524" width="0.00" height="15" fill="#b45309"/>
+<text x="220.0" y="536">0  (n=2)</text>
+<path d="M 208.0 541 v 6 m 0 -3 H 208.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="570">expert · Híbrido</text>
+<rect x="208" y="558" width="465.00" height="15" fill="#087869"/>
+<text x="685.0" y="570">1  (n=2)</text>
+<path d="M 673.0 575 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="604">expert · Ablación</text>
+<rect x="208" y="592" width="465.00" height="15" fill="#756398"/>
+<text x="685.0" y="604">1  (n=25)</text>
+<path d="M 673.0 609 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+</g></svg>

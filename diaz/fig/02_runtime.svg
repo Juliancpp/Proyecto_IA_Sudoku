@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="508" viewBox="0 0 920 508">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#192d40">
+<text x="16" y="32" font-size="22">Latencia de extremo a extremo</text>
+<text x="16" y="59" font-size="14">Media por instancia · ms · línea = IC 95 % si n &gt; 1 · n = tableros</text>
+<text x="16" y="94">easy · LLM directo</text>
+<rect x="208" y="82" width="395.88" height="15" fill="#b45309"/>
+<text x="615.8806313918393" y="94">1.05e+04  (n=2)</text>
+<path d="M 602.0354357484175 99 v 6 m 0 -3 H 605.7258270352611 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="128">easy · Híbrido</text>
+<rect x="208" y="116" width="230.66" height="15" fill="#087869"/>
+<text x="450.65725288582996" y="128">6.1e+03  (n=2)</text>
+<path d="M 337.5976094188808 133 v 6 m 0 -3 H 539.7168963527793 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="162">easy · Ablación</text>
+<rect x="208" y="150" width="0.07" height="15" fill="#756398"/>
+<text x="220.0711477558528" y="162">1.88  (n=25)</text>
+<path d="M 208.06876493962042 167 v 6 m 0 -3 H 208.0735463786855 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="196">medium · LLM directo</text>
+<rect x="208" y="184" width="392.80" height="15" fill="#b45309"/>
+<text x="612.7997861759682" y="196">1.04e+04  (n=2)</text>
+<path d="M 599.1925313942452 201 v 6 m 0 -3 H 602.407040957691 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="230">medium · Híbrido</text>
+<rect x="208" y="218" width="133.37" height="15" fill="#087869"/>
+<text x="353.365892518979" y="230">3.53e+03  (n=2)</text>
+<path d="M 340.99851677420594 235 v 6 m 0 -3 H 341.73326826375217 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="264">medium · Ablación</text>
+<rect x="208" y="252" width="0.08" height="15" fill="#756398"/>
+<text x="220.07851507708088" y="264">2.08  (n=25)</text>
+<path d="M 208.07424455200632 269 v 6 m 0 -3 H 208.08371682142567 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="298">hard · LLM directo</text>
+<rect x="208" y="286" width="402.92" height="15" fill="#b45309"/>
+<text x="622.923609158115" y="298">1.07e+04  (n=2)</text>
+<path d="M 606.8184814533095 303 v 6 m 0 -3 H 615.0287368629208 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="332">hard · Híbrido</text>
+<rect x="208" y="320" width="160.75" height="15" fill="#087869"/>
+<text x="380.7507698046153" y="332">4.25e+03  (n=2)</text>
+<path d="M 339.3877530373518 337 v 6 m 0 -3 H 398.11378657187885 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="366">hard · Ablación</text>
+<rect x="208" y="354" width="0.08" height="15" fill="#756398"/>
+<text x="220.07996511396348" y="366">2.11  (n=25)</text>
+<path d="M 208.0753649356007 371 v 6 m 0 -3 H 208.0856568740963 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="400">expert · LLM directo</text>
+<rect x="208" y="388" width="432.12" height="15" fill="#b45309"/>
+<text x="652.1198669771602" y="400">1.14e+04  (n=2)</text>
+<path d="M 607.2397339543206 405 v 6 m 0 -3 H 673.0 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="434">expert · Híbrido</text>
+<rect x="208" y="422" width="130.96" height="15" fill="#087869"/>
+<text x="350.96249931452303" y="434">3.46e+03  (n=2)</text>
+<path d="M 338.6050653555708 439 v 6 m 0 -3 H 339.3199332734754 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+<text x="16" y="468">expert · Ablación</text>
+<rect x="208" y="456" width="0.12" height="15" fill="#756398"/>
+<text x="220.1205832721688" y="468">3.19  (n=25)</text>
+<path d="M 208.0976304539095 473 v 6 m 0 -3 H 208.15211797792014 m 0 -3 v 6" fill="none" stroke="#192d40"/>
+</g></svg>

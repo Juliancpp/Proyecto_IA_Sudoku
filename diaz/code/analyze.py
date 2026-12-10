@@ -80,10 +80,11 @@ def select_prompt(rows):
             raise ValueError("mezcla de configuraciones de desarrollo")
         cells[key] = int(r["correct"])
     names = ["baseline","structured","fewshot"]
-    cells = [groups[n+"-v1"] for n in names]
+    suffix = "-v1-sudoku" if "baseline-v1-sudoku" in groups else "-v1"
+    cells = [groups[n+suffix] for n in names]
     if not cells[0] or not all(c.keys()==cells[0].keys() for c in cells):
         raise ValueError("desarrollo incompleto o desemparejado")
-    return max(names,key=lambda n:sum(groups[n+"-v1"].values()))
+    return max(names,key=lambda n:sum(groups[n+suffix].values()))
 
 
 def summarize(rows, directory, draws):

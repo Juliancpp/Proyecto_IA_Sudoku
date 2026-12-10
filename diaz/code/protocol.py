@@ -41,6 +41,21 @@ def prompt(public, variant):
             instruction += '\nEjemplos didácticos (entrada, salida): ' + encoded(EXAMPLES)
     else:
         raise ValueError(variant)
+    if public["description"].startswith("Sudoku 9x9"):
+        board = public["constraints"][0]
+        rows = lambda matrix: "/".join("".join(map(str,row)) for row in matrix)
+        task = ("Sudoku 9x9. Zero is blank. Preserve clues. Each row, column and region "
+                "must contain digits 1-9 once. Grid: " + rows(board["grid"]) +
+                ". Region IDs by cell: " + rows(board["regions"]) + ". ")
+        if variant == "order":
+            task += 'Return only {"order":["r1c2"]} with up to four distinct blank cells, most constrained first. Coordinates start at 1.'
+        else:
+            task += 'Return only {"rows":["123456789",...]} with nine solved rows as digit strings, or {"status":"UNSAT","assignment":{}} if impossible.'
+            if variant != "baseline":
+                task += " Check each clue and region before responding."
+            if variant == "fewshot":
+                task += ' For example, a completed row with digits one through nine is encoded "123456789".'
+        return version + "-sudoku", task
     return version, instruction + '\nInstancia:\n' + encoded(public)
 
 
